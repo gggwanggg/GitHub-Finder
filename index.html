@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <svg class="github-logo" viewBox="0 0 24 24" aria-hidden="true" width="36" height="36">
+        <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+      <h1 class="header-title">GitHub Finder</h1>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="search-container" class="search-area" aria-label="사용자 검색">
+      <form class="search-form" id="search-form" action="#" novalidate>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="GitHub 사용자명을 입력하세요"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" id="search-btn" class="search-btn">SEARCH</button>
+        </div>
+      </form>
+      <p id="message-container" class="message-container">
+        GitHub 사용자명을 입력하고 SEARCH를 눌러 프로필과 최신 저장소를 확인하세요.
+      </p>
+    </section>
+
+    <section id="recent-searches-container" class="recent-searches hidden" aria-label="최근 검색한 사용자">
+      <div class="recent-searches-header">
+        <h2 class="recent-searches-title">최근 검색</h2>
+        <button type="button" id="clear-all-recent" class="recent-clear-all">모두 지우기</button>
+      </div>
+      <ul id="recent-searches-list" class="recent-searches-list"></ul>
+    </section>
+
+    <section id="result-container" class="result-container hidden" aria-label="검색 결과">
+      <article id="profile-card" class="profile-card card">
+        <img
+          class="profile-avatar"
+          src=""
+          alt=""
+          width="120"
+          height="120"
+        >
+        <div class="profile-body">
+          <h2 class="profile-name"></h2>
+          <p class="profile-bio"></p>
+          <ul class="profile-stats">
+            <li class="profile-stat">
+              <span class="stat-label">Followers</span>
+              <span class="stat-value" data-stat="followers">—</span>
+            </li>
+            <li class="profile-stat">
+              <span class="stat-label">Following</span>
+              <span class="stat-value" data-stat="following">—</span>
+            </li>
+            <li class="profile-stat">
+              <span class="stat-label">Repos</span>
+              <span class="stat-value" data-stat="repos">—</span>
+            </li>
+          </ul>
+        </div>
+        <ul class="profile-details hidden" aria-label="추가 프로필 정보"></ul>
+      </article>
+
+      <section id="repos-container" class="repos-container card">
+        <h2 class="repos-title">Repositories</h2>
+        <ul class="repos-list" aria-label="최신 저장소 목록">
+          <!-- JavaScript에서 최신 저장소 5개를 렌더링 -->
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
